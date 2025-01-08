@@ -1,7 +1,6 @@
 import axios from "axios";
 import { encodeParams } from "../utils/encodeParams";
 
-//REMOVED_SECRET  - apiKey
 type AudiOptions = {
   method: string;
   url: string;
@@ -16,11 +15,11 @@ type AudiOptions = {
 const options: AudiOptions = {
   method: "POST",
   url: "https://voicerss-text-to-speech.p.rapidapi.com/",
-  params: { key: "REMOVED_SECRET", b64: true },
+  params: { key: import.meta.env.VOICE_RSS_API_KEY, b64: true },
   headers: {
     "content-type": "application/x-www-form-urlencoded",
-    "X-RapidAPI-Key": "REMOVED_SECRET",
-    "X-RapidAPI-Host": "voicerss-text-to-speech.p.rapidapi.com",
+    "X-RapidAPI-Key": import.meta.env.RAPID_API_KEY,
+    "X-RapidAPI-Host": import.meta.env.VOICE_RSS_API_HOST,
   },
 };
 
